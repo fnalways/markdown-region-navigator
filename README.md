@@ -52,6 +52,10 @@ npm run package
 
 This creates a file like `markdown-region-navigator-0.1.0.vsix`.
 
+## Install from a GitHub release
+
+Download the latest `.vsix` file from the GitHub Releases page, then install it in VS Code with **Extensions: Install from VSIX...**.
+
 Install it from VS Code with **Extensions: Install from VSIX...**.
 
 If the `code` CLI is available, you can also run:
