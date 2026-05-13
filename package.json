@@ -1,0 +1,83 @@
+{
+  "name": "markdown-region-navigator",
+  "displayName": "Markdown Region Navigator",
+  "description": "Navigate, fold, outline, and validate Markdown #region blocks and VitePress @include region references.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "file:///Users/yajingwang/markdown-region-navigator"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onCommand:markdownRegionNavigator.refreshDiagnostics",
+    "onCommand:markdownRegionNavigator.goToRegion",
+    "onCommand:markdownRegionNavigator.previewRegion",
+    "onCommand:markdownRegionNavigator.copyIncludeForRegion"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "markdownRegionNavigator.refreshDiagnostics",
+        "title": "Markdown Regions: Refresh Diagnostics"
+      },
+      {
+        "command": "markdownRegionNavigator.goToRegion",
+        "title": "Markdown Regions: Go to Region"
+      },
+      {
+        "command": "markdownRegionNavigator.previewRegion",
+        "title": "Markdown Regions: Preview Region"
+      },
+      {
+        "command": "markdownRegionNavigator.copyIncludeForRegion",
+        "title": "Markdown Regions: Copy Include"
+      }
+    ],
+    "configuration": {
+      "title": "Markdown Region Navigator",
+      "properties": {
+        "markdownRegionNavigator.enableDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable diagnostics for region markers and @include references."
+        },
+        "markdownRegionNavigator.warnOnUnusedRegions": {
+          "type": "boolean",
+          "default": false,
+          "description": "Warn when a named region is not referenced by any @include in the workspace."
+        },
+        "markdownRegionNavigator.showIncludeCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Go to region and Preview region CodeLens entries above @include references."
+        },
+        "markdownRegionNavigator.showRegionCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Copy include CodeLens entries above #region markers."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.15.0",
+    "typescript": "^5.5.4"
+  }
+}
